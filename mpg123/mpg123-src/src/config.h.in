@@ -184,6 +184,9 @@
 /* Define if O_LARGEFILE flag for open(2) exists. */
 #undef HAVE_O_LARGEFILE
 
+/* Define to 1 if you have the <processthreadsapi.h> header file. */
+#undef HAVE_PROCESSTHREADSAPI_H
+
 /* Define to 1 if you have the `random' function. */
 #undef HAVE_RANDOM
 
@@ -258,6 +261,9 @@
 
 /* Define to 1 if you have the <sys/audio.h> header file. */
 #undef HAVE_SYS_AUDIO_H
+
+/* Define to 1 if you have the <sys/auxv.h> header file. */
+#undef HAVE_SYS_AUXV_H
 
 /* Define to 1 if you have the <sys/ioctl.h> header file. */
 #undef HAVE_SYS_IOCTL_H

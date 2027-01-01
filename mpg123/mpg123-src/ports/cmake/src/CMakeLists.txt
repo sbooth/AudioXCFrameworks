@@ -98,10 +98,10 @@ search_libs(socket SOCKET_LIB socket)
 test_big_endian(WORDS_BIGENDIAN)
 
 check_c_source_compiles(
-    "int main() { __asm__(\".balign 4\"); return 0; }"
+    "__asm__(\".balign 4\"); int main() { return 0; }"
     ASMALIGN_BALIGN)
 check_c_source_compiles(
-    "int main() { __asm__(\".align 3\"); return 0; }"
+    "__asm__(\".align 3\"); int main() { return 0; }"
     ASMALIGN_EXP)
 if(NOT ASMALIGN_EXP)
     set(ASMALIGN_BYTE ON)
@@ -196,8 +196,12 @@ check_cpu_arch_x64(ARCH_IS_X64)
 check_cpu_arch_arm32(ARCH_IS_ARM32)
 check_cpu_arch_arm64(ARCH_IS_ARM64)
 
-if(WIN32 OR (ARCH_IS_ARM64 AND APPLE))
+if(WIN32 OR ARCH_IS_ARM64)
     set(HAVE_FPU 1)
+# This came from vcpkg, but it just does not seem right.
+# See https://github.com/madebr/mpg123/pull/30/.
+#elseif(CMAKE_CROSSCOMPILING OR DEFINED HAVE_FPU)
+#    set(HAVE_FPU 1 CACHE STRING "Override in triplet if needed")
 else()
     cmake_host_system_information(RESULT HAVE_FPU QUERY HAS_FPU)
 endif()

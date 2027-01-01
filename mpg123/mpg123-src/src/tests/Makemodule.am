@@ -10,10 +10,15 @@ endif
 TESTS += \
   src/tests/seek_whence.sh \
   src/tests/seek_accuracy.sh \
+  src/tests/resample_buffer \
   src/tests/resample_total \
   src/tests/text \
   src/tests/textprint \
-  src/tests/plain_id3.sh
+  src/tests/plain_id3.sh \
+  src/tests/id3dump-lotsofid3text.sh \
+  src/tests/id3dump-cdi.sh \
+  src/tests/id3dump-tmcl.sh \
+  src/tests/id3dump-uslt.sh
 endif
 
 if !HAVE_SYNTH16
@@ -24,7 +29,7 @@ endif
 clean-local: clean-local-check
 .PHONY: clean-local-check
 clean-local-check:
-	rm -f src/tests/sweepsweep.mp3 src/tests/stripsweep.mp3 src/tests/plain_id3.out.txt
+	rm -f src/tests/sweepsweep.mp3 src/tests/stripsweep.mp3 src/tests/*.out.txt
 
 # Why do I have to repeat the test scripts here?
 EXTRA_DIST += \
@@ -34,6 +39,18 @@ EXTRA_DIST += \
   src/tests/seek_accuracy.sh \
   src/tests/plain_id3.sh \
   src/tests/plain_id3.txt \
+  src/tests/id3dump-lotsofid3text.sh \
+  src/tests/id3dump-lotsofid3text.txt \
+  src/tests/id3dump-cdi.sh \
+  src/tests/id3dump-cdi.txt \
+  src/tests/id3dump-tmcl.sh \
+  src/tests/id3dump-tmcl.txt \
+  src/tests/id3dump-uslt.sh \
+  src/tests/id3dump-uslt.txt \
+  src/tests/lots-of-id3text.mp3 \
+  src/tests/id3-2.3-with-cdi.mp3 \
+  src/tests/tmcl.id3 \
+  src/tests/uslt.id3 \
   src/tests/sweep.mp3
 
 if BUILD_LIBMPG123
@@ -41,7 +58,6 @@ check_PROGRAMS += \
   src/tests/decode_fixed \
   src/tests/seek_whence \
   src/tests/seek_accuracy \
-  src/tests/resample_total \
   src/tests/text \
   src/tests/textprint \
   src/tests/plain_id3
@@ -53,6 +69,12 @@ EXTRA_PROGRAMS += \
   src/tests/seek_accuracy \
   src/tests/noise \
   src/tests/sweeper
+endif
+
+if BUILD_LIBSYN123
+check_PROGRAMS += \
+  src/tests/resample_total \
+  src/tests/resample_buffer
 endif
 
 src_tests_volume_SOURCES = \
@@ -89,8 +111,14 @@ src_tests_sweeper_SOURCES = \
   src/tests/sweeper.c
 src_tests_sweeper_LDADD = \
   src/compat/libcompat.la \
+  @LIBM@ \
   $(LIBSYN123) \
   $(LIBOUT123)
+
+src_tests_resample_buffer_SOURCES = \
+  src/tests/resample_buffer.c
+src_tests_resample_buffer_LDADD = \
+  $(LIBSYN123)
 
 src_tests_resample_total_SOURCES = \
   src/tests/resample_total.c
