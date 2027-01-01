@@ -1,6 +1,6 @@
 ## Version
 
-[1.33.4](https://www.mpg123.de)
+[1.34.1](https://www.mpg123.de)
 
 ## License
 
