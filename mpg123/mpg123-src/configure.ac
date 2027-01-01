@@ -198,7 +198,7 @@ else
 fi
 
 dnl We need the windows header also for checking the module mechanism.
-AC_CHECK_HEADERS([windows.h])
+AC_CHECK_HEADERS([windows.h processthreadsapi.h])
 # enable win32 code
 if test "x$ac_cv_header_windows_h" = xyes -a "x$host_os" != xcygwin -a "x$host_os" != xmidipix; then
   win32_specific_codes=enabled
@@ -1332,7 +1332,7 @@ if test "x$have_c99" = xno; then
 fi
 
 dnl Is it too paranoid to specifically check for stdint.h and limits.h?
-AC_CHECK_HEADERS([unistd.h sched.h sys/ioctl.h sys/types.h sys/time.h sys/wait.h sys/resource.h sys/signal.h signal.h sys/select.h dirent.h sys/stat.h])
+AC_CHECK_HEADERS([unistd.h sched.h sys/ioctl.h sys/types.h sys/time.h sys/wait.h sys/resource.h sys/signal.h signal.h sys/select.h dirent.h sys/stat.h sys/auxv.h])
 
 dnl ############## LFS stuff
 

@@ -543,6 +543,7 @@ static void frame_fixed_reset(mpg123_handle *fr)
 	fr->ignoreframe = fr->firstframe-fr->p.preframes;
 	fr->header_change = 0;
 	fr->lastframe = -1;
+	fr->decflags = 0;
 	fr->fresh = 1;
 	fr->new_format = 0;
 #ifdef GAPLESS
@@ -588,6 +589,7 @@ static void frame_free_buffers(mpg123_handle *fr)
 	fr->conv16to8_buf = NULL;
 #endif
 	if(fr->layerscratch != NULL) free(fr->layerscratch);
+	fr->layerscratch = NULL;
 }
 
 void INT123_frame_exit(mpg123_handle *fr)

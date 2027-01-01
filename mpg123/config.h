@@ -27,7 +27,7 @@
 /* #undef DEBUG */
 
 /* The default audio output module(s) to use */
-#define DEFAULT_OUTPUT_MODULE "coreaudio,openal"
+#define DEFAULT_OUTPUT_MODULE "coreaudio,sdl,openal"
 
 /* Define if building with dynamcally linked libmpg123 */
 #define DYNAMIC_BUILD 1
@@ -185,6 +185,9 @@
 /* Define if O_LARGEFILE flag for open(2) exists. */
 /* #undef HAVE_O_LARGEFILE */
 
+/* Define to 1 if you have the <processthreadsapi.h> header file. */
+/* #undef HAVE_PROCESSTHREADSAPI_H */
+
 /* Define to 1 if you have the `random' function. */
 #define HAVE_RANDOM 1
 
@@ -259,6 +262,9 @@
 
 /* Define to 1 if you have the <sys/audio.h> header file. */
 /* #undef HAVE_SYS_AUDIO_H */
+
+/* Define to 1 if you have the <sys/auxv.h> header file. */
+/* #undef HAVE_SYS_AUXV_H */
 
 /* Define to 1 if you have the <sys/ioctl.h> header file. */
 #define HAVE_SYS_IOCTL_H 1
@@ -445,7 +451,7 @@
 #define PACKAGE_NAME "mpg123"
 
 /* Define to the full name and version of this package. */
-#define PACKAGE_STRING "mpg123 1.33.4"
+#define PACKAGE_STRING "mpg123 1.34.1"
 
 /* Define to the one symbol short name of this package. */
 #define PACKAGE_TARNAME "mpg123"
@@ -454,7 +460,7 @@
 #define PACKAGE_URL ""
 
 /* Define to the version of this package. */
-#define PACKAGE_VERSION "1.33.4"
+#define PACKAGE_VERSION "1.34.1"
 
 /* Define to only include portable library API (no off_t, no internal I/O). */
 /* #undef PORTABLE_API */
@@ -486,7 +492,7 @@
 /* #undef USE_YASM_FOR_AVX */
 
 /* Version number of package */
-#define VERSION "1.33.4"
+#define VERSION "1.34.1"
 
 /* Define to use Win32 named pipes */
 /* #undef WANT_WIN32_FIFO */

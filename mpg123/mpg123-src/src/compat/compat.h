@@ -6,7 +6,7 @@
 	It is envisioned to include this compat header instead of any of the "standard" headers, to catch compatibility issues.
 	So, don't include stdlib.h or string.h ... include compat.h.
 
-	copyright 2007-23 by the mpg123 project - free software under the terms of the LGPL 2.1
+	copyright 2007-26 by the mpg123 project - free software under the terms of the LGPL 2.1
 	see COPYING and AUTHORS files in distribution or http://mpg123.org
 	initially written by Thomas Orgis
 */
@@ -38,7 +38,27 @@
 #endif
 
 #ifdef HAVE_UNISTD_H
+
 #include <unistd.h>
+
+#elif defined(_WIN32)
+
+#define  STDIN_FILENO _fileno(stdin)
+#define STDOUT_FILENO _fileno(stdout)
+#define STDERR_FILENO _fileno(stderr)
+
+#else
+
+#ifndef  STDIN_FILENO
+#define  STDIN_FILENO 0
+#endif
+#ifndef STDOUT_FILENO
+#define STDOUT_FILENO 1
+#endif
+#ifndef STDERR_FILENO
+#define STDERR_FILENO 2
+#endif
+
 #endif
 
 /* Types, types, types. */
@@ -62,6 +82,9 @@
 #endif
 #ifndef ULONG_MAX
 #define ULONG_MAX ((unsigned long)-1)
+#endif
+#ifndef UINT_MAX
+#define UINT_MAX ((unsigned int)-1)
 #endif
 
 #ifndef INT64_MAX
@@ -166,6 +189,8 @@ typedef unsigned char byte;
 
 /* A safe realloc also for very old systems where realloc(NULL, size) returns NULL. */
 void *INT123_safe_realloc(void *ptr, size_t size);
+// Use this instead of realloc(ptr, size*sizeof(member)) to check for size_t overflow.
+void *INT123_safe_reallocn(void *ptr, size_t size_factor1, size_t size_factor2);
 // Also freeing ptr if result is NULL. You can do
 // ptr = INT123_safer_realloc(ptr, size)
 // Also, ptr = INT123_safer_realloc(ptr, 0) will do free(ptr); ptr=NULL;.
@@ -330,7 +355,7 @@ size_t INT123_unintr_fwrite(const void *ptr, size_t size, size_t nmemb, FILE *st
 
 #include "../common/true.h"
 
-#if (!defined(WIN32) || defined (__CYGWIN__)) && defined(HAVE_SIGNAL_H)
+#if (!defined(_WIN32) || defined (__CYGWIN__)) && defined(HAVE_SIGNAL_H)
 void (*INT123_catchsignal(int signum, void(*handler)(int)))(int);
 #endif
 
